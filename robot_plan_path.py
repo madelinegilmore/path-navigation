@@ -8,8 +8,8 @@ from src.graph_search import a_star_search, breadth_first_search, depth_first_se
 from src.utils import generate_plan_file
 
 
-GOAL_TOL = 0.1       # Distance (m) from the goal that counts as arriving.
-DRIVE_TIMEOUT = 120  # Max time (s) to wait for the robot to finish the path.
+GOAL_TOL = 0.1  # Meters.
+DRIVE_TIMEOUT = 120  # Seconds.
 
 
 def cells_to_poses(path, g):
@@ -17,8 +17,7 @@ def cells_to_poses(path, g):
 
 
 def wait_until_arrived(robot, goal_xy):
-    """drive_path() returns right away, so wait until the SLAM pose reaches the
-    goal (or the timeout passes) before letting the program exit."""
+    """Waits until the robot reaches the goal or the timeout passes."""
     deadline = time.monotonic() + DRIVE_TIMEOUT
     while time.monotonic() < deadline:
         pose = robot.read_slam_pose()

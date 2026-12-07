@@ -41,10 +41,7 @@ class GridGraph:
         self.set_collision_radius(collision_radius)
         self.visited_cells = []  # Stores which cells have been visited in order for visualization.
 
-        # Node data, stored as arrays indexed [j, i] like cell_odds:
-        #   parent_i, parent_j: indices of each cell's parent (-1 means no parent).
-        #   distance: number of steps from the start along the current path.
-        #   visited: whether the cell has been reached by the search.
+        # Node data arrays, indexed [j, i] like cell_odds.
         self.init_graph()
 
     def as_string(self):
@@ -179,7 +176,7 @@ class GridGraph:
         """Returns a list of the neighbors of the given cell. This should not
         include any cells outside of the bounds of the graph."""
         nbrs = []
-        # 4-connected: right, left, down, up.
+        # 4-connected neighbors.
         for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             ni, nj = i + di, j + dj
             if self.is_cell_in_bounds(ni, nj):

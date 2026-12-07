@@ -48,7 +48,7 @@ def breadth_first_search(graph, start, goal):
     """
     graph.init_graph()  # Make sure all the node values are reset.
 
-    # The start and goal must be inside the map and reachable by the robot.
+    # Start and goal must be in bounds and collision-free.
     for name, cell in (("Start", start), ("Goal", goal)):
         if not graph.is_cell_in_bounds(cell.i, cell.j):
             print(f"{name} cell ({cell.i}, {cell.j}) is outside the map.")
@@ -57,20 +57,19 @@ def breadth_first_search(graph, start, goal):
             print(f"{name} cell ({cell.i}, {cell.j}) is in collision.")
             return []
 
-    # Mark the start as visited and add it to the queue.
     graph.visited[start.j, start.i] = True
     graph.distance[start.j, start.i] = 0
     queue = deque([start])
 
     while queue:
         cell = queue.popleft()
-        graph.visited_cells.append(Cell(cell.i, cell.j))  # For visualization.
+        graph.visited_cells.append(Cell(cell.i, cell.j))
 
         if cell.i == goal.i and cell.j == goal.j:
             return trace_path(goal, graph)
 
         for nbr in graph.find_neighbors(cell.i, cell.j):
-            # Skip cells already reached and cells the robot would collide in.
+            # Skip visited or colliding cells.
             if graph.visited[nbr.j, nbr.i] or graph.check_collision(nbr.i, nbr.j):
                 continue
             graph.visited[nbr.j, nbr.i] = True
