@@ -1,4 +1,5 @@
 import numpy as np
+from collections import deque
 from .graph import Cell
 from .utils import trace_path
 
@@ -47,9 +48,39 @@ def breadth_first_search(graph, start, goal):
     """
     graph.init_graph()  # Make sure all the node values are reset.
 
-    """TODO (P3): Implement BFS."""
+    # The start and goal must be inside the map and reachable by the robot.
+    for name, cell in (("Start", start), ("Goal", goal)):
+        if not graph.is_cell_in_bounds(cell.i, cell.j):
+            print(f"{name} cell ({cell.i}, {cell.j}) is outside the map.")
+            return []
+        if graph.check_collision(cell.i, cell.j):
+            print(f"{name} cell ({cell.i}, {cell.j}) is in collision.")
+            return []
+
+    # Mark the start as visited and add it to the queue.
+    graph.visited[start.j, start.i] = True
+    graph.distance[start.j, start.i] = 0
+    queue = deque([start])
+
+    while queue:
+        cell = queue.popleft()
+        graph.visited_cells.append(Cell(cell.i, cell.j))  # For visualization.
+
+        if cell.i == goal.i and cell.j == goal.j:
+            return trace_path(goal, graph)
+
+        for nbr in graph.find_neighbors(cell.i, cell.j):
+            # Skip cells already reached and cells the robot would collide in.
+            if graph.visited[nbr.j, nbr.i] or graph.check_collision(nbr.i, nbr.j):
+                continue
+            graph.visited[nbr.j, nbr.i] = True
+            graph.parent_i[nbr.j, nbr.i] = cell.i
+            graph.parent_j[nbr.j, nbr.i] = cell.j
+            graph.distance[nbr.j, nbr.i] = graph.distance[cell.j, cell.i] + 1
+            queue.append(nbr)
 
     # If no path was found, return an empty list.
+    print("No path found.")
     return []
 
 
