@@ -3,6 +3,9 @@
 Template code for Project 3 (Path Planning) in Python.
 See [project instructions](https://hellorob.org/projects/p3) for more details.
 
+
+project video: https://drive.google.com/file/d/1BCCr3x_MNZqyy6zxcHlNyM3lPiFiSb6C/view?usp=drivesdk
+
 ## Testing your code on example maps
 
 This repository includes a helper script to visualize plan outputs compatible with the
